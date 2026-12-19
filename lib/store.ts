@@ -164,11 +164,11 @@ export function sanitizePersisted(
   }
 }
 
-/** 折叠态摘要文案（F2.7：如 `24px · 描边 2 · 绝对 · #ffffff`）。
+/** 折叠态摘要文案（F2.7：如 `24px，描边 2，绝对，#ffffff`）。
  * 绝对宽度模式下描边值是实际渲染像素，带 px；相对模式是 24 网格相对值，无单位。 */
 export function styleSummary(state: StyleState): string {
   const parts = [`${state.size}px`, `描边 ${state.strokeWidth}${state.absoluteStrokeWidth ? 'px' : ''}`]
   if (state.absoluteStrokeWidth) parts.push('绝对')
   parts.push(state.color)
-  return parts.join(' · ')
+  return parts.join('，')
 }

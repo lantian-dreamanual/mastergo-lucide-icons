@@ -108,7 +108,7 @@ const versionLabel = computed(() => {
   const parts = [`图标来自 Lucide (ISC)`]
   if (version?.sha) parts.push(`main@${version.sha}`)
   parts.push(`${totalCount} 个图标`)
-  return parts.join(' · ')
+  return parts.join('，')
 })
 
 /** F1.5：无结果时一键清空筛选 */
@@ -162,10 +162,10 @@ function handlePluginMessage(event: MessageEvent): void {
     const result = msg.data as InsertResult | null
     if (!result) return
     if (result.ok) {
-      pushToast('ok', `已插入「${result.name}」`, 1600)
+      pushToast('ok', `已插入 ${result.name}`, 1600)
     } else {
       // 失败必须让用户看见：这是 M1 审核里的 P0-2，之前失败是完全静默的
-      pushToast('error', result.error ?? `「${result.name}」导入失败，请重试`, 6000)
+      pushToast('error', result.error ?? `${result.name} 导入失败，请重试`, 6000)
       if (result.errorDetail) console.error('[Lucide 插件] 导入失败详情', result.errorDetail)
     }
     return

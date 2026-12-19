@@ -91,7 +91,7 @@ function validateRequest(request: InsertRequest | null): string | null {
   if (!request || typeof request !== 'object') return '没有收到图标数据，请重新选择图标'
   if (typeof request.name !== 'string' || !request.name) return '图标数据缺少名称，请重新选择图标'
   if (!Array.isArray(request.nodes) || request.nodes.length === 0) {
-    return `图标「${request.name}」没有可绘制的图形数据，请换一个图标`
+    return `图标 ${request.name} 没有可绘制的图形数据，请换一个图标`
   }
   return null
 }
@@ -119,7 +119,7 @@ async function importIcon(request: InsertRequest): Promise<ImportOutcome> {
   } catch (error) {
     return {
       ok: false,
-      error: `图标「${request.name}」的图形数据异常，请换一个图标`,
+      error: `图标 ${request.name} 的图形数据异常，请换一个图标`,
       errorDetail: String(error),
     }
   }
@@ -135,7 +135,7 @@ async function importIcon(request: InsertRequest): Promise<ImportOutcome> {
   } catch (error) {
     return {
       ok: false,
-      error: `「${request.name}」导入失败，请重试或换个图标`,
+      error: `图标 ${request.name} 导入失败，请重试或换个图标`,
       errorDetail: String(error),
     }
   }
