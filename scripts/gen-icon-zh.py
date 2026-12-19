@@ -75,6 +75,46 @@ CURATED = {
     "toothbrush": ["牙刷"],
     "transgender": ["跨性别"],
     "venus": ["金星", "金星符号"],
+    # ---- 2026-12 同步新增（800d7ec，362 个新图标）----
+    "azerbaijani-manat": ["马纳特", "货币"],
+    "nigerian-naira": ["奈拉", "货币"],
+    "hands-folded": ["合十", "祈祷"],
+    "leather": ["皮革"],
+    "tennis-ball": ["网球"],
+    "baseball": ["棒球"],
+    "football": ["橄榄球"],
+    "football-helmet": ["橄榄球", "头盔"],
+    "golf-ball": ["高尔夫"],
+    "volleyball": ["排球"],
+    "bowling": ["保龄球"],
+    "shuttlecock": ["羽毛球"],
+    "table-tennis": ["乒乓球"],
+    "beach-ball": ["沙滩球"],
+    "hockey-stick": ["冰球", "曲棍球"],
+    "ice-skate": ["滑冰"],
+    "eighth-note": ["八分音符"],
+    "eighth-notes": ["八分音符"],
+    "half-note": ["二分音符"],
+    "sixteenth-notes": ["十六分音符"],
+    "letter-spacing": ["字间距"],
+    "line-height": ["行高"],
+    "moped": ["踏板车"],
+    "hot-air-balloon": ["热气球"],
+    "tombstone": ["墓碑"],
+    "globe-clock": ["时区", "世界时钟"],
+    "armenian-dram": ["德拉姆", "货币"],
+    "georgian-lari": ["拉里", "货币"],
+    "indian-rupee": ["卢比", "货币"],
+    "nepali-rupee": ["卢比", "货币"],
+    "philippine-peso": ["比索", "货币"],
+    "russian-ruble": ["卢布", "货币"],
+    "saudi-riyal": ["里亚尔", "货币"],
+    "kazakh-tenge": ["坚戈", "货币"],
+    "swiss-franc": ["法郎", "货币"],
+    "turkish-lira": ["里拉", "货币"],
+    "ligature": ["连字"],
+    "subscript": ["下标"],
+    "superscript": ["上标"],
 }
 
 
@@ -145,6 +185,9 @@ def main():
 
         by_pri = {}  # zh_word -> 优先级（0=名字命中，1=tag 命中）
         for token in name_tokens | icon_tags | generic_tokens:
+            # 单字母 token（letter-a 的 'a'、circle-x 的 'x'）反查出垃圾词（血压/插排），跳过
+            if len(token) <= 1:
+                continue
             zh_words = en2zh.get(token)
             if not zh_words:
                 continue

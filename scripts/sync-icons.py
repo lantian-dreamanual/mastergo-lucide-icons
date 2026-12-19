@@ -164,6 +164,35 @@ def download_and_parse(tarball_path=None, sha_arg=None, date_arg=None):
 
 
 def build_dataset(version, svgs, metas, cat_titles):
+    # ---- 元数据继承解析（上游 2026-12 引入）----
+    # `$extends:<图标名>`：该图标的 tags/categories 继承本体图标（如 wifi-high 继承 wifi）。
+    # `$group:<名>`：变体分组标记，非真实 tag，丢弃。
+    EXT, GROUP = "$extends:", "$group:"
+
+    def resolve(name: str, key: str, chain: frozenset) -> list:
+        out: list = []
+        for item in metas[name].get(key) or []:
+            if not isinstance(item, str):
+                fail_structure(f"图标 {name} 的 {key} 出现非字符串项：{item!r}")
+            if item.startswith(GROUP):
+                continue
+            if not item.startswith(EXT):
+                out.append(item)
+                continue
+            base = item[len(EXT):]
+            if base not in metas:
+                fail_structure(f"图标 {name} 的 {key} 引用了不存在的基图标：{base}")
+            if base in chain:
+                fail_structure(f"图标 {name} 的 $extends 环引用：{base}")
+            out.extend(resolve(base, key, chain | {base}))
+        return out
+
+    for name in metas:
+        for key in ("tags", "categories"):
+            resolved = resolve(name, key, frozenset({name}))
+            # 去重保序：变体自身与继承自本体的词可能重复
+            metas[name][key] = list(dict.fromkeys(resolved))
+
     # ---- 结构校验（F4.3：显式失败）----
     if not (MIN_ICONS <= len(svgs) <= MAX_ICONS):
         fail_structure(f"图标数 {len(svgs)} 超出合理区间 [{MIN_ICONS}, {MAX_ICONS}]")
